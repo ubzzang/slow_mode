@@ -40,17 +40,27 @@ public class SecurityConfig {
                 .cors(httpSecurityCorsConfig->corsConfigurationSource())
                 .sessionManagement((session)->session
                         .sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-                .authorizeHttpRequests(authz->authz
+                .authorizeHttpRequests(authz -> authz
                         .requestMatchers("/api/authentication/**").permitAll()
-                        .requestMatchers("/api/user/**").permitAll()
+
+                        // 인증된 유저만 조회/수정/삭제 가능
+                        .requestMatchers("/api/user/check").permitAll()
+                        .requestMatchers("/api/user/me").authenticated()
+                        .requestMatchers(HttpMethod.PUT, "/api/user/password").authenticated()
+                        .requestMatchers(HttpMethod.DELETE, "/api/user/delete").authenticated()
+
+                        // 나머지는 필요에 따라 설정
                         .requestMatchers("/api/habit-logs/**").authenticated()
                         .requestMatchers(HttpMethod.POST, "/api/user-habits/reshuffle").permitAll()
                         .requestMatchers("/api/user-habits/**").authenticated()
-
+                        .requestMatchers("/api/month/**").permitAll()
                         .requestMatchers("/api/daily-scores/**").permitAll()
                         .requestMatchers("/api/habits/**").permitAll()
+                        .requestMatchers("/api/admin/**").permitAll()
+
                         .anyRequest().authenticated()
                 )
+
                 .addFilterBefore(jwtAuthorizationFilter(),UsernamePasswordAuthenticationFilter.class);
 
 

@@ -51,4 +51,15 @@ public class DailyScore {
     @Column(name = "penalty_score", nullable = false)
     private Integer penaltyScore;
 
+    @Column(name = "body_penalty")
+    private Integer bodyPenalty;
+
+    @Column(name = "food_penalty")
+    private Integer foodPenalty;
+
+    @Column(name = "mind_penalty")
+    private Integer mindPenalty;
+
+    @Column(name = "life_penalty")
+    private Integer lifePenalty;
 }

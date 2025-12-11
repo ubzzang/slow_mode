@@ -55,4 +55,14 @@ public class UserPrincipal implements UserDetails {
     public boolean isEnabled() {
         return true;
     }
+    public UserPrincipal(User user) {
+        this.user = user;
+        this.id = user.getId();
+        this.username = user.getUsername();
+        this.password = user.getPassword();
+        this.authorities = user.getRole() != null
+                ? java.util.List.of(() -> user.getRole().name())
+                : java.util.List.of();
+    }
+
 }

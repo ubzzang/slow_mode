@@ -42,5 +42,4 @@ public class DailyScoreController {
                 dailyScoreService.getDailyScore(userId, java.time.LocalDate.now())
         );
     }
-
 }

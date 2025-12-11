@@ -10,4 +10,6 @@ public interface UserService {
     User findUserByUsername(String username);
     void deleteUser(Long id);
     List<User> findAllUsers();
+    void changePassword(Long userId, String password, String newPassword);
+    User findById(Long id);
 }

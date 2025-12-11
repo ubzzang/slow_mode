@@ -32,4 +32,13 @@ public interface UserHabitRepository extends JpaRepository<UserHabit, Long> {
     @Query("UPDATE UserHabit uh SET uh.isActive = false WHERE uh.user.id = :userId")
     void deactivateByUserId(Long userId);
 
+    @Query("SELECT COALESCE(SUM(uh.habit.defaultScore), 0) " +
+            "FROM UserHabit uh " +
+            "WHERE uh.user.id = :userId " +
+            "AND uh.habit.category.code = :category")
+    Integer findMaxScoreByUserIdAndCategory(Long userId, String category);
+    List<UserHabit> findByUserIdAndIsActive(Long userId, Boolean isActive);
+    @Modifying
+    @Transactional
+    void deleteByUserId(Long userId);
 }

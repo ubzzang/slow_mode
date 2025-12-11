@@ -8,5 +8,9 @@ import java.util.List;
 public interface HabitService {
     List<HabitDTO> getBadHabit();
     void reportBadHabits(Long userId, List<Long> habitIds);
+    List<Habit> getAll();
+    Habit create(Habit habit);
+    Habit update(Long id, Habit habit);
+    void delete(Long id);
 }
 

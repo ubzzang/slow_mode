@@ -6,6 +6,7 @@ import com.example.slowmode.dto.HabitDTO;
 import com.example.slowmode.dto.UserHabitDTO;
 import com.example.slowmode.repository.HabitLogRepository;
 import com.example.slowmode.security.UserPrincipal;
+import com.example.slowmode.service.DailyScoreService;
 import com.example.slowmode.service.UserHabitService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -21,6 +22,8 @@ import java.util.List;
 public class UserHabitController {
     private final UserHabitService userHabitService;
     private final HabitLogRepository habitLogRepository;
+    private final DailyScoreService dailyScoreService; // ⭐ 추가
+
     @GetMapping("/me")
     public List<UserHabitDTO> getMyHabits(@AuthenticationPrincipal UserPrincipal userPrincipal) {
         Long userId = userPrincipal.getId();
@@ -57,7 +60,14 @@ public class UserHabitController {
     public ResponseEntity<?> reshuffle(@AuthenticationPrincipal UserPrincipal principal) {
         Long userId = principal.getId();
 
-        return ResponseEntity.ok(userHabitService.reshuffle(userId));
-    }
+        List<UserHabitDTO> result = userHabitService.reshuffle(userId);
 
+        try {
+            dailyScoreService.calculateDailyScore(userId, LocalDate.now());
+        } catch (Exception e) {
+            System.err.println("Failed to recalculate daily score after reshuffle: " + e.getMessage());
+        }
+
+        return ResponseEntity.ok(result);
+    }
 }

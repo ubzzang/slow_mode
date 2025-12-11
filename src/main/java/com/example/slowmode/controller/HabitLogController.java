@@ -33,11 +33,7 @@ public class HabitLogController {
         habitLogService.checkHabitBatch(userId, ids);
         dailyScoreService.calculateDailyScore(userId, LocalDate.now());
 
-
         return ResponseEntity.ok().build();
     }
-
-
-
 
 }
